@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // שמירת הנתיב המקורי לטובת React Router
+      sessionStorage.setItem('redirect', location.pathname + location.search + location.hash);
+      // הפניה ל-index תחת base
+      location.replace(location.origin + '/Moshe-s-Confectionery/');
+    </script>
+    <noscript>
+      אם לא הופנת, <a href="/Moshe-s-Confectionery/">לחץ כאן</a>.
+    </noscript>
+  </head>
+  <body></body>
+</html>
