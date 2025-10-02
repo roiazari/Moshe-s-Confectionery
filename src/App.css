@@ -1,0 +1,470 @@
+
+
+.link{
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bolder;
+  color: black;
+  padding: 8px;
+}
+nav{
+background: whitesmoke;
+}
+.active{
+  color: rgb(175, 11, 11);
+}
+.bi{
+  cursor: pointer;
+}
+.bi-facebook:hover{
+  color: blue;
+}
+.bi-whatsapp:hover{
+  color: green;
+}
+.bi-messenger:hover{
+  color: purple;
+}
+.bi{
+  transition: 0.5s;
+}
+.bi:hover{
+  transform: scale(1.5);
+}
+.x{
+ overflow-y: scroll;
+ height: 20%;
+}
+
+.dgsd{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+/* --- Dessert Card --- */
+.product-card {
+  margin:8px 0;
+  display: flex;
+  flex-direction: column;
+  width: 18rem;           /* כמו שביקשת */
+  height: 650px;          /* גובה קבוע */
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0,0,0,.08);
+  position: relative;     /* בשביל הטול־טיפ */
+}
+
+.product-media {
+  flex: 0 0 auto;
+  height: 240px;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-content {
+  flex: 1 1 auto;                 /* ממלא את כל הגובה הפנוי */
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  gap: 8px;
+  overflow: hidden;               /* כדי שהרשימה לא תגלוש מהכרטיס */
+}
+
+.product-title {
+  font-weight: 700;
+  color: #dc3545;                 /* אדום */
+  margin: 0;
+}
+
+.product-ingredients-title {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.product-ingredients {
+  flex: 1 1 auto;                 /* החלק הגמיש – ניתן לגלילה */
+  overflow: auto;
+  padding-right: 6px;
+}
+.product-ingredients ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.product-price {
+  color: #198754;                 /* ירוק */
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+
+.product-desc {
+  margin: 0;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+/* הכפתור – תמיד נדחף לתחתית בזכות margin-top:auto.
+   הוא ילד ישיר של .product-card (הקונטיינר ה־flex) */
+.add-btn {
+  margin: 12px;
+  margin-top: auto;               /* זה מה שמדביק לתחתית */
+  padding: 12px 14px;
+  width: calc(100% - 24px);
+  border: 0;
+  border-radius: 10px;
+  background: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add-btn:hover { background: #bb2d3b; }
+
+/* טול־טיפ קטן ליד הכפתור */
+.tooltip-floating {
+  position: absolute;
+  right: 14px;
+  bottom: 74px;                   /* קצת מעל הכפתור */
+  background: #000;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 14px rgba(0,0,0,.2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.linkRandom {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #ff3366;
+  position: relative;
+  animation: blink 2.5s infinite; /* האנימציה */
+  transition: transform 0.5s ease;
+}
+
+.linkRandom:hover {
+  transform: scale(1.5); /* קליק מגניב בהובר */
+}
+
+@keyframes blink {
+  0%, 50%, 100% {
+    color: #ff3366;
+    text-shadow: 0 0 6px #ff99bb, 0 0 12px #ff3366;
+  }
+  25%, 75% {
+    color: #fff;
+    text-shadow: none;
+  }
+}
+
+
+/* כפתור צף – תחתית ימין, נגרר עם הגלילה */
+.a11y-fab{
+  position: fixed;
+  bottom: 100px;
+  right: 18px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background:#1e88e5;
+  color:#fff;
+  border:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+.a11y-fab:focus{ outline:3px solid #ffd54f; outline-offset:2px; }
+
+/* פאנל ההגדרות */
+.a11y-panel{
+  position: fixed;
+  bottom: 82px;
+  right: 18px;
+  width: 280px;
+  max-height: 70vh;
+  overflow:auto;
+  background:#fff;
+  color:#222;
+  border-radius: 12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);
+  z-index: 9999;
+  direction: ltr;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+.a11y-panel__hdr{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 12px; border-bottom:1px solid #eee; background:#f7f7f7;
+}
+.a11y-close{ background:none; border:none; font-size:22px; cursor:pointer; line-height:1; }
+.a11y-list{ list-style:none; margin:0; padding:10px 12px; }
+.a11y-row{ display:flex; gap:10px; align-items:center; padding:8px 0; }
+.a11y-actions{ padding:8px 12px 14px; border-top:1px solid #eee; }
+.a11y-reset{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid #ccc; background:#fafafa; cursor:pointer; }
+.a11y-note{ font-size:.8rem; color:#666; padding:0 12px 12px; }
+
+/* ===== התאמות גלובליות – מוחלות על <html> ===== */
+html.a11y-large-text{ font-size: 110%; }
+html.a11y-xlarge-text{ font-size: 120%; }
+
+html.a11y-readable-font, html.a11y-readable-font *{
+  font-family: Arial, Helvetica, "Noto Sans", sans-serif !important;
+}
+
+html.a11y-contrast{
+  filter: contrast(1.15);
+  --a11y-bg:#000; --a11y-fg:#fff;
+}
+html.a11y-contrast body{ background: var(--a11y-bg) !important; color: var(--a11y-fg) !important; }
+html.a11y-contrast a{ color: #ffeb3b !important; }
+
+html.a11y-grayscale{ filter: grayscale(1); }
+
+html.a11y-invert{ filter: invert(1) hue-rotate(180deg); }
+html.a11y-invert img, html.a11y-invert video{ filter: invert(1) hue-rotate(180deg); } /* מתקנים מדיה */
+
+html.a11y-underline-links a,
+html.a11y-underline-links a *{ text-decoration: underline !important; }
+
+html.a11y-highlight-links a{
+  outline: 2px solid #ff9800 !important;
+  background: #fff3cd !important;
+}
+
+/* הפסקת אנימציות והבהובים */
+html.a11y-stop-anim *, 
+html.a11y-stop-anim *::before, 
+html.a11y-stop-anim *::after{
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* פוקוס ברור */
+:focus-visible{ outline: 3px solid #1565c0; outline-offset: 2px; }
+
+
+
+.a11y-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem 4rem;
+  line-height: 1.7;
+}
+
+.a11y-hero {
+  background: linear-gradient(135deg, #f7f7fb, #eef4ff);
+  border: 1px solid #e4e7ee;
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.a11y-hero h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+}
+
+.a11y-subtitle {
+  margin: 0;
+  color: #334;
+}
+
+.a11y-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  border-left: 4px solid #4b72ff;
+  padding: .75rem 1rem;
+  margin: 1rem 0 2rem;
+  background: #fafbff;
+  border-radius: 8px;
+}
+
+.a11y-toc a {
+  color: #2443d6;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed transparent;
+}
+.a11y-toc a:focus, .a11y-toc a:hover {
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+section { margin-bottom: 2rem; }
+
+.a11y-list { margin: .5rem 0 0 1.25rem; }
+.a11y-list li { margin: .35rem 0; }
+
+.a11y-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 780px) {
+  .a11y-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.a11y-card {
+  border: 1px solid #e6e8f0;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+
+.a11y-disclaimer {
+  font-size: .9rem;
+  color: #555;
+  margin-top: .5rem;
+}
+
+/* קישורים נגישים יותר */
+a { color: #1a52ff; }
+a:focus-visible {
+  outline: 3px solid #ffab00;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===========================
+   Header + Burger – Base
+   =========================== */
+
+/* שומר שההדר לא "יתמוטט" כשמסתירים את התפריט במובייל */
+.site-header {
+  position: relative;
+  min-height: 64px;               /* חייב להתאים ל-top של .main-nav.open */
+  /* אם תרצה שההדר יהיה דביק למעלה:
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  */
+}
+
+/* כדי שהבורגר ימוקם יחסית למיכל המרכזי */
+.site-header .container {
+  position: relative;
+}
+
+/* כפתור בורגר */
+.site-header .burger {
+  position: absolute;
+  right: 12px;                    /* אם אתה ב-RTL אפשר להחליף ל-left */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  display: none;                  /* יוצג רק במובייל למטה */
+  padding: 0;
+  cursor: pointer;
+  z-index: 30;                    /* מעל הניווט */
+}
+
+/* 3 הקווים */
+.site-header .burger span {
+  display: block;
+  height: 3px;
+  margin: 6px 0;
+  background: #333;               /* צבע הקווים של האייקון */
+  border-radius: 2px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+/* X כשהתפריט פתוח */
+.site-header .burger.is-open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.site-header .burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.site-header .burger.is-open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ===========================
+   Navigation – Desktop / Mobile
+   =========================== */
+
+/* ברירת מחדל: בדסקטופ – תן לתצורה הקיימת שלך לעבוד כרגיל */
+@media (min-width: 769px) {
+  .site-header .main-nav {
+    display: flex !important;     /* קבור מעל כללים של מובייל */
+  }
+}
+
+/* מובייל: מסתירים את התפריט כרגיל ומציגים כשפתוח */
+@media (max-width: 768px) {
+  /* מציגים את הבורגר */
+  .site-header .burger {
+    display: block;
+  }
+
+  /* מסתירים את הניווט כשהוא סגור */
+  .site-header .main-nav {
+    display: none !important;
+  }
+
+  /* כשהתפריט פתוח */
+  .site-header .main-nav.open {
+    display: flex !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;                    /* חייב להתאים ל-min-height של .site-header */
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+
+    /* שומרים על ה-padding שלך אך מעדנים */
+    padding: 16px !important;
+
+    /* רקע בהיר שקוף קלות מעל הגרדיאנט */
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    z-index: 20;
+  }
+
+  /* תגית העגלה שלא "תברח" */
+  .site-header .main-nav .position-relative .badge {
+    transform: translate(50%, -50%);
+  }
+}
+
+/* ===========================
+   Links / Badges – עדינות
+   =========================== */
+
+/* לא מכריח צבעים – רק שיפורים קלים; מחק אם לא צריך */
+.site-header .main-nav .link {
+  color: #212529;
+}
+.site-header .main-nav .link:hover {
+  text-decoration: underline;
+}
+
+/* תגית ספירת פריטים בעגלה (כבר קיימת אצלך – רק ביטוח קטן) */
+.site-header .main-nav .badge {
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0.35em 0.5em;
+}
+
+/* אפשרות: שכבות אם משהו חופף – הורד/העלה לפי הצורך */
+.site-header .burger { z-index: 25; }
+.site-header .main-nav.open { z-index: 24; }
+
